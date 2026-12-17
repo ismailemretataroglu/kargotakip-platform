@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: kargotakip
+  datasource:
+    url: jdbc:postgresql://localhost:5433/kargotakip
+    username: kargo
+    password: kargo123
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always

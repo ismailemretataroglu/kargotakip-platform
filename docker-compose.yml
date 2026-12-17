@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: kargotakip_db
+    environment:
+      POSTGRES_USER: kargo
+      POSTGRES_PASSWORD: kargo123
+      POSTGRES_DB: kargotakip
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
