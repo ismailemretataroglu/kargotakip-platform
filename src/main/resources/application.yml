@@ -22,3 +22,7 @@ management:
   endpoint:
     health:
       show-details: always
+
+kargotakip:
+  notifications:
+    dispatch-interval: 10000

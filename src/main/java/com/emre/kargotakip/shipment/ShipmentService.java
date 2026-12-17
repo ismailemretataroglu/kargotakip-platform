@@ -1,5 +1,6 @@
 package com.emre.kargotakip.shipment;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,10 +11,14 @@ public class ShipmentService {
 
     private final ShipmentRepository repository;
     private final TrackingNumberGenerator trackingNumberGenerator;
+    private final ApplicationEventPublisher events;
 
-    public ShipmentService(ShipmentRepository repository, TrackingNumberGenerator trackingNumberGenerator) {
+    public ShipmentService(ShipmentRepository repository,
+                           TrackingNumberGenerator trackingNumberGenerator,
+                           ApplicationEventPublisher events) {
         this.repository = repository;
         this.trackingNumberGenerator = trackingNumberGenerator;
+        this.events = events;
     }
 
     @Transactional
@@ -27,7 +32,9 @@ public class ShipmentService {
                 request.originCity(),
                 request.destinationCity()
         );
-        return ShipmentResponse.from(repository.save(shipment));
+        Shipment saved = repository.save(shipment);
+        events.publishEvent(ShipmentStatusChangedEvent.from(saved, saved.getOriginCity()));
+        return ShipmentResponse.from(saved);
     }
 
     @Transactional(readOnly = true)
@@ -44,6 +51,7 @@ public class ShipmentService {
     public ShipmentResponse updateStatus(String trackingNumber, UpdateStatusRequest request) {
         Shipment shipment = findOrThrow(trackingNumber);
         shipment.changeStatus(request.status(), request.location(), request.description());
+        events.publishEvent(ShipmentStatusChangedEvent.from(shipment, request.location()));
         return ShipmentResponse.from(shipment);
     }
 
