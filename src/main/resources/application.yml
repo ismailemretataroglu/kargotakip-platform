@@ -29,3 +29,9 @@ kargotakip:
   delay:
     threshold: 24h
     check-interval: 900000
+  jwt:
+    secret: kargotakip-gelistirme-icin-en-az-32-karakterlik-gizli-anahtar
+    expiration: 8h
+  admin:
+    username: admin
+    password: admin123

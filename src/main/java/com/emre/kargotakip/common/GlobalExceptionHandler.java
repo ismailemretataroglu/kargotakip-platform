@@ -1,5 +1,6 @@
 package com.emre.kargotakip.common;
 
+import com.emre.kargotakip.security.InvalidCredentialsException;
 import com.emre.kargotakip.shipment.InvalidStatusTransitionException;
 import com.emre.kargotakip.shipment.ShipmentNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,12 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleNotFound(ShipmentNotFoundException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         problem.setTitle("Gönderi bulunamadı");
+        return problem;
+    }
+        @ExceptionHandler(InvalidCredentialsException.class)
+    public ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problem.setTitle("Giriş başarısız");
         return problem;
     }
 
