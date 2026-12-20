@@ -1,5 +1,6 @@
 package com.emre.kargotakip.notification;
 
+import com.emre.kargotakip.shipment.ShipmentDelayedEvent;
 import com.emre.kargotakip.shipment.ShipmentStatusChangedEvent;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
@@ -20,10 +21,19 @@ public class ShipmentNotificationListener {
     @TransactionalEventListener
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void on(ShipmentStatusChangedEvent event) {
-        String message = messageBuilder.build(event);
-        repository.save(new Notification(event.trackingNumber(), NotificationChannel.SMS, event.receiverPhone(), message));
-        if (event.receiverEmail() != null && !event.receiverEmail().isBlank()) {
-            repository.save(new Notification(event.trackingNumber(), NotificationChannel.EMAIL, event.receiverEmail(), message));
+        enqueue(event.trackingNumber(), event.receiverPhone(), event.receiverEmail(), messageBuilder.build(event));
+    }
+
+    @TransactionalEventListener
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void on(ShipmentDelayedEvent event) {
+        enqueue(event.trackingNumber(), event.receiverPhone(), event.receiverEmail(), messageBuilder.buildDelay(event));
+    }
+
+    private void enqueue(String trackingNumber, String phone, String email, String message) {
+        repository.save(new Notification(trackingNumber, NotificationChannel.SMS, phone, message));
+        if (email != null && !email.isBlank()) {
+            repository.save(new Notification(trackingNumber, NotificationChannel.EMAIL, email, message));
         }
     }
 }

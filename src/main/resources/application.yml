@@ -26,3 +26,6 @@ management:
 kargotakip:
   notifications:
     dispatch-interval: 10000
+  delay:
+    threshold: 24h
+    check-interval: 900000

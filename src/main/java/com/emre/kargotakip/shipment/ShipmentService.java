@@ -43,8 +43,11 @@ public class ShipmentService {
     }
 
     @Transactional(readOnly = true)
-    public List<ShipmentResponse> getAll() {
-        return repository.findAll().stream().map(ShipmentResponse::from).toList();
+    public List<ShipmentResponse> getAll(boolean onlyDelayed) {
+        List<Shipment> shipments = onlyDelayed
+                ? repository.findByDelayedTrueOrderByUpdatedAtAsc()
+                : repository.findAll();
+        return shipments.stream().map(ShipmentResponse::from).toList();
     }
 
     @Transactional

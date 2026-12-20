@@ -23,8 +23,8 @@ public class ShipmentController {
     }
 
     @GetMapping
-    public List<ShipmentResponse> getAll() {
-        return service.getAll();
+    public List<ShipmentResponse> getAll(@RequestParam(defaultValue = "false") boolean delayed) {
+        return service.getAll(delayed);
     }
 
     @GetMapping("/{trackingNumber}")

@@ -1,5 +1,6 @@
 package com.emre.kargotakip.notification;
 
+import com.emre.kargotakip.shipment.ShipmentDelayedEvent;
 import com.emre.kargotakip.shipment.ShipmentStatusChangedEvent;
 import org.springframework.stereotype.Component;
 
@@ -22,5 +23,12 @@ public class NotificationMessageBuilder {
             case RETURNED -> "%s numaralı gönderiniz göndericiye iade edildi."
                     .formatted(e.trackingNumber());
         };
+    }
+
+    public String buildDelay(ShipmentDelayedEvent e) {
+        String name = e.receiverName().split(" ")[0];
+        return ("Merhaba %s, %s numaralı gönderiniz planlanandan geç ilerliyor. "
+                + "Gecikme için özür dileriz, gönderiniz hareket ettiğinde sizi bilgilendireceğiz.")
+                .formatted(name, e.trackingNumber());
     }
 }
