@@ -3,6 +3,7 @@ package com.emre.kargotakip.common;
 import com.emre.kargotakip.security.InvalidCredentialsException;
 import com.emre.kargotakip.shipment.InvalidStatusTransitionException;
 import com.emre.kargotakip.shipment.ShipmentNotFoundException;
+import com.emre.kargotakip.user.UsernameTakenException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -21,7 +22,8 @@ public class GlobalExceptionHandler {
         problem.setTitle("Gönderi bulunamadı");
         return problem;
     }
-        @ExceptionHandler(InvalidCredentialsException.class)
+
+    @ExceptionHandler(InvalidCredentialsException.class)
     public ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
         problem.setTitle("Giriş başarısız");
@@ -32,6 +34,13 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleInvalidTransition(InvalidStatusTransitionException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         problem.setTitle("Geçersiz durum değişikliği");
+        return problem;
+    }
+
+    @ExceptionHandler(UsernameTakenException.class)
+    public ProblemDetail handleUsernameTaken(UsernameTakenException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Kullanıcı adı alınmış");
         return problem;
     }
 
