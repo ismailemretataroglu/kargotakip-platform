@@ -270,8 +270,29 @@ p { margin: 0; }
   .stats > div:nth-child(-n + 2) { border-bottom: 1px solid var(--line-soft); }
   .search { width: 100%; }
   .brand-sub { display: none; }
-  .timeline li { grid-template-columns: 84px 16px 1fr; }
-  .timeline li:not(:last-child)::after { left: 98px; }
+  .timeline li { grid-template-columns: 16px 1fr; column-gap: 12px; row-gap: 0; }
+  .timeline .dot { grid-column: 1; grid-row: 1; }
+  .timeline time { grid-column: 2; grid-row: 1; text-align: left; font-size: 13px; }
+  .timeline div { grid-column: 2; grid-row: 2; }
+  .timeline li:not(:last-child)::after { left: 6px; }
+  .track-form .btn { width: 100%; }
+
+  /* Güzergah telefonda yukarıdan aşağı akar */
+  .track-route { overflow-x: visible; padding-top: 24px; padding-bottom: 8px; }
+  .route { display: flex; flex-direction: column; min-width: 0; }
+  .route-stop {
+    display: grid; grid-template-columns: 54px 1fr; column-gap: 14px;
+    align-items: center; text-align: left; padding: 0 0 20px;
+  }
+  .route-node { grid-row: 1 / span 2; }
+  .route-name { align-self: end; line-height: 1.3; }
+  .route-note { align-self: start; }
+  .route-line { right: auto; left: 25px; top: -20px; width: 0; height: 20px; }
+  .route-line.solid { border-top: none; border-left: 4px solid var(--ink); }
+  .route-line.dashed { border-top: none; border-left: 4px dashed var(--cobalt); }
+  .route-stop.late .route-line.dashed { border-left-color: var(--late); }
+  .public-header-inner .btn { height: 38px; padding: 0 12px; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
