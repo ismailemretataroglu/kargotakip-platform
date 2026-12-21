@@ -46,7 +46,7 @@ public class ShipmentService {
     public List<ShipmentResponse> getAll(boolean onlyDelayed) {
         List<Shipment> shipments = onlyDelayed
                 ? repository.findByDelayedTrueOrderByUpdatedAtAsc()
-                : repository.findAll();
+                : repository.findAllByOrderByUpdatedAtDesc();
         return shipments.stream().map(ShipmentResponse::from).toList();
     }
 

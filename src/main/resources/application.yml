@@ -2,17 +2,16 @@ spring:
   application:
     name: kargotakip
   datasource:
-    url: jdbc:postgresql://localhost:5433/kargotakip
-    username: kargo
-    password: kargo123
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/kargotakip}
+    username: ${DB_USERNAME:kargo}
+    password: ${DB_PASSWORD:kargo123}
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    locations: classpath:db/migration
 
 management:
   endpoints:
@@ -23,15 +22,22 @@ management:
     health:
       show-details: always
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
 kargotakip:
   notifications:
     dispatch-interval: 10000
   delay:
-    threshold: 24h
+    threshold: ${DELAY_THRESHOLD:24h}
     check-interval: 900000
   jwt:
-    secret: kargotakip-gelistirme-icin-en-az-32-karakterlik-gizli-anahtar
+    # Sadece geliştirme için varsayılan. Canlıda JWT_SECRET ortam değişkeni verilmeli.
+    secret: ${JWT_SECRET:kargotakip-gelistirme-icin-en-az-32-karakterlik-gizli-anahtar}
     expiration: 8h
   admin:
-    username: admin
-    password: admin123
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:admin123}
+  demo-data: ${DEMO_DATA:true}

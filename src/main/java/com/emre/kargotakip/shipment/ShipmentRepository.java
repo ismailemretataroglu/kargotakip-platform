@@ -16,4 +16,6 @@ public interface ShipmentRepository extends JpaRepository<Shipment, Long> {
     List<Shipment> findByStatusInAndDelayedFalseAndUpdatedAtBefore(Collection<ShipmentStatus> statuses, Instant before);
 
     List<Shipment> findByDelayedTrueOrderByUpdatedAtAsc();
+
+    List<Shipment> findAllByOrderByUpdatedAtDesc();
 }

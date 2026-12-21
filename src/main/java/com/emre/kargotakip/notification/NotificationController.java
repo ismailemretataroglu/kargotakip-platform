@@ -18,15 +18,18 @@ public class NotificationController {
         this.repository = repository;
     }
 
-    public record NotificationResponse(NotificationChannel channel, String recipient, String message,
+    public record NotificationResponse(String trackingNumber, NotificationChannel channel, String recipient, String message,
                                        NotificationStatus status, int attempts, Instant createdAt, Instant sentAt) {
     }
 
     @GetMapping
-    public List<NotificationResponse> byTrackingNumber(@RequestParam String trackingNumber) {
-        return repository.findByTrackingNumberOrderByCreatedAtDesc(trackingNumber).stream()
-                .map(n -> new NotificationResponse(n.getChannel(), n.getRecipient(), n.getMessage(),
-                        n.getStatus(), n.getAttempts(), n.getCreatedAt(), n.getSentAt()))
+    public List<NotificationResponse> list(@RequestParam(required = false) String trackingNumber) {
+        List<Notification> notifications = (trackingNumber == null || trackingNumber.isBlank())
+                ? repository.findTop50ByOrderByCreatedAtDesc()
+                : repository.findByTrackingNumberOrderByCreatedAtDesc(trackingNumber);
+        return notifications.stream()
+                .map(n -> new NotificationResponse(n.getTrackingNumber(), n.getChannel(), n.getRecipient(),
+                        n.getMessage(), n.getStatus(), n.getAttempts(), n.getCreatedAt(), n.getSentAt()))
                 .toList();
     }
 }
