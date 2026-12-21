@@ -34,3 +34,6 @@ build/
 
 ### Copilot modernize araç dosyaları ###
 .github/modernize/
+
+### Ortam değişkenleri ###
+.env
